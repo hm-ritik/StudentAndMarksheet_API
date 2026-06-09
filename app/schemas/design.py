@@ -1,14 +1,33 @@
 from pydantic import BaseModel
 
+
+class Login(BaseModel):
+    name:str
+    password:str
+
+class TeacherCreate(BaseModel):
+    name:str
+    role:str
+    section:str
+    password:str
+class TeacherResponse(BaseModel):
+    id:int
+    name:str
+    role:str
+    section:str
+
+
 class Create_Student(BaseModel):
     name:str
     course:str
     mentor:str
+    password:str
 
 class Responsestudent(BaseModel):
     id:int
     name:str
     course:str
+    role:str
     mentor:str
     
 
@@ -28,8 +47,7 @@ class ResponseMarksheet(BaseModel):
     Average_marks:float
     Grade:str
 
-    class Config:
-        orm_mode = True
+    
 
     
 

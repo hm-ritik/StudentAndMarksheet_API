@@ -1,12 +1,12 @@
 from app.core.database import get_db , Base
 from sqlalchemy.orm import Session
-from app.schemas.design import ResponseMarksheet , Responsestudent , Create_Student , CreateMarksheet
-from app.crud.crup import createmarksheet , createstudent , showmarksheet , showstudent , showstudents
+from app.schemas.design import ResponseMarksheet , Responsestudent , Create_Student , CreateMarksheet, TeacherResponse,TeacherCreate
+from app.crud.crup import createmarksheet , createstudent , showmarksheet , showstudent , showstudents, createteacher
 from fastapi import APIRouter , HTTPException , Depends
 
 router=APIRouter()
 
-@router.post("/student", response_model=Create_Student)
+@router.post("/student", response_model=Responsestudent)
 def createpost(post:Create_Student , db:Session=Depends(get_db)):
     return createstudent(post , db)
 
@@ -35,3 +35,8 @@ def showresults(id:int , db:Session=Depends(get_db)):
     if not data:
         raise HTTPException(status_code=404 , detail="Nothing  in the Database")
     return data
+
+@router.post("/teachers", response_model=TeacherResponse)
+def maketeacher(post:TeacherCreate , db:Session=Depends(get_db)):
+    user= createteacher(post , db)
+    return user

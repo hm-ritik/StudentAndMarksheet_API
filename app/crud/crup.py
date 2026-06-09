@@ -1,14 +1,18 @@
-from app.schemas.design import Create_Student , CreateMarksheet , ResponseMarksheet
+from app.schemas.design import Create_Student , CreateMarksheet , ResponseMarksheet,TeacherResponse , TeacherCreate
 from sqlalchemy.orm import Session 
-from app.model.table import Student , Marksheet
+from app.model.table import Student , Marksheet , Teachers
+from app.core.security import password_verifying , password_hashing
 
 
 
 def createstudent(post:Create_Student , db:Session):
+        hashed_password=password_hashing(post.password)
         new_student=Student(
                 name=post.name,
                 course=post.course,
-                mentor=post.mentor
+                role="student",
+                mentor=post.mentor,
+                password=hashed_password
         )
         db.add(new_student)
         db.commit()
@@ -58,6 +62,20 @@ def showmarksheet(id:int , db:Session):
         "Average_marks":Average,
         "Grade":grade
         }
+
+def createteacher(post:TeacherCreate , db:Session):
+        hashed_password=password_hashing(post.password)
+        newuser=Teachers(
+                name=post.name,
+                role=post.role,
+                section=post.section,
+                password=hashed_password
+        )
+        db.add(newuser)
+        db.commit()
+        db.refresh(newuser)
+        return newuser
+
 
 
         
